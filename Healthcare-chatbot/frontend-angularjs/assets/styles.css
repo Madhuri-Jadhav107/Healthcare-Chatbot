@@ -1,0 +1,353 @@
+:root {
+    --bg-dark: #343541;
+    /* Fallback/Old GPT gray */
+    --bg-main: #343541;
+    --bg-sidebar: #202123;
+    --text-primary: #ececf1;
+    --text-secondary: #c5c5d2;
+    --input-bg: #40414f;
+    --user-msg-bg: #343541;
+    /* Blend with background */
+    --bot-msg-bg: #444654;
+    /* Slightly lighter for bot */
+    --border-light: rgba(255, 255, 255, 0.1);
+    --font-inter: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-inter);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-right: 1px solid black;
+    /* Separation */
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+        /* Hide on mobile for simplicity */
+    }
+}
+
+.new-chat-btn button {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    border-radius: 5px;
+    color: var(--text-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 0.9rem;
+}
+
+.new-chat-btn button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.new-chat-btn i {
+    margin-right: 10px;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+.history-label {
+    font-size: 0.75rem;
+    color: #666;
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+.history-item {
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover {
+    background-color: #2a2b32;
+}
+
+.history-item i {
+    margin-right: 10px;
+}
+
+.user-menu {
+    border-top: 1px solid var(--border-light);
+    padding-top: 10px;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.user-item:hover {
+    background-color: #2a2b32;
+}
+
+.user-avatar {
+    width: 30px;
+    height: 30px;
+    background: #7bd3ea;
+    /* Random nice color */
+    color: #fff;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+/* Main Interface */
+.chat-interface {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--bg-main);
+}
+
+.model-selector {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-secondary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    padding-bottom: 150px;
+    /* Space for input */
+}
+
+/* Empty State */
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: var(--text-primary);
+}
+
+.gpt-logo {
+    font-size: 3rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Message Styles */
+.message-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.bot-wrapper {
+    background-color: var(--bot-msg-bg);
+}
+
+.user-wrapper {
+    background-color: var(--bg-main);
+}
+
+.message-content {
+    width: 100%;
+    max-width: 768px;
+    /* Classic GPT width constraint */
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-av {
+    background: #5436da;
+    color: white;
+}
+
+.bot-av {
+    background: #19c37d;
+    /* ChatGPT green */
+    color: white;
+}
+
+.text {
+    line-height: 1.6;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+/* Input Area */
+.input-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: linear-gradient(180deg, rgba(53, 55, 64, 0), #353740 58.85%);
+    padding: 20px 0 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-box {
+    width: 100%;
+    max-width: 768px;
+    background-color: var(--input-bg);
+    border-radius: 12px;
+    padding: 5px 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.input-box form {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+}
+
+.input-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    padding: 8px;
+    font-family: var(--font-inter);
+    outline: none;
+}
+
+.input-box button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.input-box button:hover:not(:disabled) {
+    background: #202123;
+    color: white;
+}
+
+.input-box button:disabled {
+    color: #555;
+    cursor: default;
+}
+
+.disclaimer {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Typing animation */
+.typing span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #a0a0a0;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: blink 1.4s infinite both;
+}
+
+.typing span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes blink {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}

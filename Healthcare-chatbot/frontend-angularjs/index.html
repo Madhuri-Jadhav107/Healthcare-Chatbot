@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ecommerceChatbot">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Assistant</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body ng-controller="ChatController as chat">
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="new-chat-btn">
+                <button onclick="window.location.reload()">
+                    <i class="fa-solid fa-plus"></i> New chat
+                </button>
+            </div>
+
+            <div class="history-list">
+                <div class="history-group">
+                    <div class="history-label">Today</div>
+                    <div class="history-item"><i class="fa-regular fa-message"></i> Flu symptoms...</div>
+                    <div class="history-item"><i class="fa-regular fa-message"></i> Healthy diet plan...</div>
+                </div>
+            </div>
+
+            <div class="user-menu">
+                <div class="user-item">
+                    <div class="user-avatar">U</div>
+                    <div class="user-name">User</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Interface -->
+        <main class="chat-interface">
+            <div class="model-selector">
+                <span>Healthcare Assistant 3.5</span> <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="chat-area" id="messageContainer">
+
+                <!-- Welcome / Empty State -->
+                <div class="empty-state" ng-if="chat.messages.length === 0">
+                    <div class="gpt-logo">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h2>How can I help you today?</h2>
+                </div>
+
+                <!-- Messages -->
+                <div class="message-wrapper" ng-repeat="msg in chat.messages"
+                    ng-class="{'user-wrapper': msg.sender === 'user', 'bot-wrapper': msg.sender === 'bot'}">
+                    <div class="message-content">
+                        <div class="avatar"
+                            ng-class="{'user-av': msg.sender === 'user', 'bot-av': msg.sender === 'bot'}">
+                            <i class="fa-solid fa-user" ng-if="msg.sender === 'user'"></i>
+                            <i class="fa-solid fa-user-doctor" ng-if="msg.sender === 'bot'"></i>
+                        </div>
+                        <div class="text">
+                            {{ msg.text }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading -->
+                <div class="message-wrapper bot-wrapper" ng-if="chat.isLoading">
+                    <div class="message-content">
+                        <div class="avatar bot-av"><i class="fa-solid fa-user-doctor"></i></div>
+                        <div class="text typing">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-box">
+                    <form ng-submit="chat.sendMessage()">
+                        <input type="text" placeholder="Message Healthcare Assistant..." ng-model="chat.messageInput"
+                            ng-disabled="chat.isLoading">
+                        <button type="submit" ng-disabled="!chat.messageInput || chat.isLoading">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                <div class="disclaimer">
+                    Healthcare Assistant can make mistakes. Consider checking important information.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auto-scroll script -->
+    <script>
+        const targetNode = document.getElementById('messageContainer');
+        const config = { childList: true, subtree: true };
+        const observer = new MutationObserver((mutationsList, observer) => {
+            targetNode.scrollTop = targetNode.scrollHeight;
+        });
+        observer.observe(targetNode, config);
+    </script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <script src="services/chatService.js"></script>
+    <script src="controllers/chatController.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+@echo off
+echo Installing dependencies...
+pip install -r requirements.txt
+echo Starting Backend Server...
+python -m uvicorn main:app --reload
+pause
